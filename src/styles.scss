@@ -1,0 +1,166 @@
+// =============================================
+// Global Styles - Aerolinea Enterprise
+// Angular Material Custom Theme
+// =============================================
+
+@use '@angular/material' as mat;
+
+// Fuentes
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+// ---- Paleta de colores corporativos ----
+$primary-palette: mat.m2-define-palette(mat.$m2-blue-palette, 800, 600, 900);
+$accent-palette:  mat.m2-define-palette(mat.$m2-light-blue-palette, 600, 400, 800);
+$warn-palette:    mat.m2-define-palette(mat.$m2-red-palette, 700);
+
+// Tema claro
+$light-theme: mat.m2-define-light-theme((
+  color: (
+    primary: $primary-palette,
+    accent: $accent-palette,
+    warn: $warn-palette,
+  ),
+  typography: mat.m2-define-typography-config(
+    $font-family: 'Inter, sans-serif',
+  ),
+  density: 0,
+));
+
+// Tema oscuro
+$dark-theme: mat.m2-define-dark-theme((
+  color: (
+    primary: $primary-palette,
+    accent: $accent-palette,
+    warn: $warn-palette,
+  ),
+  typography: mat.m2-define-typography-config(
+    $font-family: 'Inter, sans-serif',
+  ),
+  density: 0,
+));
+
+// Aplicar tema claro por defecto
+@include mat.all-component-themes($light-theme);
+
+// Tema oscuro cuando se añade la clase .dark-theme al body
+.dark-theme {
+  --bg-primary: #121212;
+  --bg-secondary: #1e1e1e;
+  --bg-card: #2d2d2d;
+  --text-primary: rgba(255, 255, 255, 0.87);
+  --text-secondary: rgba(255, 255, 255, 0.6);
+  --border-color: rgba(255, 255, 255, 0.12);
+  --sidebar-bg: #1a237e;
+  --header-bg: #0d1b2a;
+  @include mat.all-component-colors($dark-theme);
+}
+
+// Variables CSS (tema claro por defecto)
+:root {
+  --bg-primary: #f5f7fa;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --text-primary: #1a202c;
+  --text-secondary: #718096;
+  --border-color: #e2e8f0;
+  --sidebar-bg: #0d2137;
+  --header-bg: #0d47a1;
+  --sidebar-width: 260px;
+  --header-height: 64px;
+  --primary: #0d47a1;
+  --accent: #0288d1;
+  --success: #2e7d32;
+  --warning: #f57c00;
+  --danger: #c62828;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.08);
+  --shadow-md: 0 4px 12px rgba(0,0,0,.12);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,.16);
+  --radius: 8px;
+  --radius-lg: 12px;
+}
+
+// Reset y base
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+// Scrollbar personalizado
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0,0,0,.2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,.35); }
+
+// Material overrides
+.mat-mdc-card {
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-sm) !important;
+  border: 1px solid var(--border-color);
+}
+
+.mat-mdc-raised-button.mat-primary {
+  background-color: var(--primary) !important;
+}
+
+.mat-mdc-table {
+  width: 100%;
+  background: var(--bg-card);
+}
+
+.mat-mdc-header-row {
+  background: var(--bg-primary);
+}
+
+// Clases de utilidad
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-2 { gap: 8px; }
+.gap-4 { gap: 16px; }
+.p-4 { padding: 16px; }
+.p-6 { padding: 24px; }
+.mb-4 { margin-bottom: 16px; }
+.w-full { width: 100%; }
+.text-sm { font-size: 12px; }
+
+// Estado badges
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+
+  &.badge-success { background: #e8f5e9; color: #2e7d32; }
+  &.badge-warning { background: #fff3e0; color: #e65100; }
+  &.badge-danger  { background: #ffebee; color: #c62828; }
+  &.badge-info    { background: #e3f2fd; color: #01579b; }
+  &.badge-gray    { background: #f5f5f5; color: #616161; }
+}
+
+// Page container
+.page-container {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .page-container { padding: 16px; }
+  .hide-mobile { display: none !important; }
+}
